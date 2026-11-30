@@ -6,8 +6,8 @@ on:
     workflow_call:
 
 jobs:
-  CI-Docker-Build-and-yes
-  Push:
+  CI-Docker-Build-and-Push:
+  
   runs-on: self-hosted
     steps:
       - name: Code Checkout

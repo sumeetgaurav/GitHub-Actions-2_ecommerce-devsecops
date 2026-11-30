@@ -1,34 +1,36 @@
-# Goal: To check if the Python code is formatted correctly and adheres to the PEP8 style guide.
+# Goal: Lint Python code with Ruff (PEP 8) and run tests with pytest
+# across multiple Python versions.
 
-name: Code Lint
+name: Lint and Test
 
 on:
   push:
     branches: [ main ]
+  pull_request:
+    branches: [ main ]
 
 jobs:
-  Code-Linter-and-Test:
-       strategy:
-        matrix:
-          python-versions: ['3.12', '3.13', '3.14']
-
+  Code-Linter-and-test:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ['3.12', '3.13', '3.14']
+
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
 
-      - name: Set up Python
+      - name: Set up Python ${{ matrix.python-version }}
         uses: actions/setup-python@v7
         with:
-          python-version: ${{ matrix.python-versions }}
+          python-version: ${{ matrix.python-version }}
+          cache: 'pip'
 
       - name: Install dependencies
-        run: pip install -r requirements.txt
+        run: run: pip install -r requirements.txt
 
       - name: Run code linting
         run: ruff check .
 
-      - name: Code Testing
-        run: pytest
-
-
+      - name: Run tests
+        run: python -m pytest

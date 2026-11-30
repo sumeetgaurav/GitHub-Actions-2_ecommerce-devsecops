@@ -7,7 +7,7 @@ on:
     branches: [ main ]
 
 jobs:
-  lint:
+  Code Lint(CI):
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
@@ -23,6 +23,9 @@ jobs:
 
       - name: Run code linting
         run: ruff check .
+
+      - name: Code Testing
+        run: pytest
           
 
      

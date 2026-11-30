@@ -1,6 +1,11 @@
-# GitHub Actions – E-Commerce (Python) DevSecOps Pipeline
+# GitHub Actions – E-Commerce (Python) Pipeline
 
 A minimal Flask "e-commerce" web app used to demonstrate a full CI/CD pipeline built entirely with **reusable GitHub Actions workflows**: lint & test → Docker build & push → deploy to a self-hosted (EC2) runner.
+
+## What is CI and CD?
+
+- **CI (Continuous Integration):** Every time code is pushed, it's automatically linted and tested — in this project, that's the `lint_test.yml` stage (`ruff check .` + `pytest`). It catches bugs early, before the app is built or deployed.
+- **CD (Continuous Deployment):** Once CI passes, the app is automatically built, pushed, and deployed without manual steps — here, that's `docker.yml` (build & push the Docker image) followed by `cd.yml` (deploy it on EC2 with `docker compose`).
 
 ## Application
 
@@ -94,7 +99,7 @@ push → ci_cd.yml (orchestrator)
 
 > The commented-out `appleboy/ssh-action` block in `docker.yml` also references `EC2_HOST`, `EC2_USER`, and `EC2_SSH_KEY` — these were used in an earlier SSH-based deployment approach, now superseded by the self-hosted-runner based `cd.yml`.
 
-## DevSecOps Notes
+## Notes
 
 - **CI gate before CD:** Nothing is built or deployed unless linting and tests pass on all supported Python versions.
 - **Separation of concerns:** Each workflow file has a single responsibility (lint/test, build/push, deploy) and is composed via reusable workflow calls — easy to reuse, test, or swap independently.

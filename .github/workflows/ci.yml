@@ -11,6 +11,7 @@ jobs:
           uses: ./.github/workflows/lint_test.yml
      
       Docker-Build-and-Push:
+          secrets: inherit 
           needs: Code-Linter-and-Test
           uses: ./.github/workflows/docker.yml
 

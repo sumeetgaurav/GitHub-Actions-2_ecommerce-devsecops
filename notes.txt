@@ -1,5 +1,4 @@
 # Using Python I would like to render index.html
-# In a Python Application, I would want to test. Which is the popular framework.
-It is pytest
+# In a Python Application, I would want to test. Which is the popular framework.It is pytest
 # GitHub Actions is a CI tool . It's not a CD tool
 # Linting is the process of checking Syntax & best Practices

@@ -1,0 +1,5 @@
+services:
+  app:
+    image: sumeetgaurav/e-commerce-python:v1
+    ports:
+      - "80:80"

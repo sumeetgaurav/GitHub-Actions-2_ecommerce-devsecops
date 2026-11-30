@@ -1,6 +1,6 @@
 # The Goal is to run the Continious Integration {CI} of this Project
 
-name: CI
+name: CICD
 
 on:
     push:
@@ -14,6 +14,11 @@ jobs:
           secrets: inherit 
           needs: Code-Linter-and-Test
           uses: ./.github/workflows/docker.yml
+# Deploy
+      Deploy to EC2:
+          secrets: inherit
+          needs: [Code-Linter-and-Test,Docker-Build-and-Push]
+          uses: ./.github/workflows/cd.yml
  
 
 

@@ -38,5 +38,5 @@ jobs:
           username: ${{ vars.EC2_USER }}
           key: ${{ secrets.EC2_SSH_KEY }}
           script: |
-            docker pull ${{ vars.DOCKERHUB_USERNAME }}/e-commerce-python:v1
-            docker run -d -p 8080:8080 --name ecommerce-container ${{ vars.DOCKERHUB_USERNAME }}/e-commerce-python:v1
+            docker pull ${{ vars.DOCKER_USERNAME }}/e-commerce-python:v1
+            docker run -d -p 8080:8080 --name ecommerce-container ${{ vars.DOCKER_USERNAME }}/e-commerce-python:v1

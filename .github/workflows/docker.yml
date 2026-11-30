@@ -3,13 +3,10 @@
 name: Docker Build & Push
 
 on:
-  push:
-    branches: [ main ]
-  pull_request:
-    branches: [ main ]
+  workflow_call:
 
 jobs:
-  Docker-Build-and-Push:
+  CI-Docker-Build-and-Push:
     runs-on: ubuntu-latest
     steps:
       - name: Code Checkout

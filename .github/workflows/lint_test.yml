@@ -4,13 +4,10 @@
 name: Lint and Test
 
 on:
-  push:
-    branches: [ main ]
-  pull_request:
-    branches: [ main ]
+    workflow_call:
 
 jobs:
-  Code-Linter-and-Test:
+  CI-Code-Linter-and-Test:
     runs-on: ubuntu-latest
     strategy:
       matrix:

@@ -1,0 +1,19 @@
+# The Goal is to run the Continious Integration {CI} of this Project
+
+
+name: CI
+
+on:
+    push
+
+
+jobs:  
+      Code-Linter-and-Test:
+          uses: .github/workflows/lint_test.yml
+     
+      Docker-Build-and-Push:
+          needs: Code-Linter-and-Test
+          uses: .github/workflows/docker.yml
+
+
+        

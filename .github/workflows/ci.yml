@@ -1,10 +1,9 @@
 # The Goal is to run the Continious Integration {CI} of this Project
 
-
 name: CI
 
 on:
-    push
+    push:
 
 
 jobs:  

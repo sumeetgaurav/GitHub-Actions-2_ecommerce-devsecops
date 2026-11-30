@@ -1,6 +1,5 @@
 # Goal: Lint Python code with Ruff (PEP 8) and run tests with pytest
 # across multiple Python versions.
-
 name: Lint and Test
 
 on:

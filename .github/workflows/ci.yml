@@ -15,5 +15,10 @@ jobs:
           needs: Code-Linter-and-Test
           uses: ./.github/workflows/docker.yml
 
+      Deploy to EC2:
+          secrets: inherit 
+          needs: [Code-Linter-and-Test,Docker-Build-and-Push]
+          uses: ./.github/workflows/cd.yml   
+
 
         

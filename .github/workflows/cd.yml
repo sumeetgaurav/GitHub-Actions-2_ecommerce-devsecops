@@ -5,12 +5,14 @@ on:
 
 jobs:
   CD-Deploy to EC2:
-    runs-on: self-hosted
+  
+  
+  runs-on: self-hosted
     steps:
 
       - name: Code Checkout
         uses: actions/checkout@v7
-        
+
       - name: Create SSH Connection and Deploy Container
         uses: appleboy/ssh-action@v1.1.0
         with:

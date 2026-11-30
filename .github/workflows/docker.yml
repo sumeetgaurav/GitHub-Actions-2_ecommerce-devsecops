@@ -3,13 +3,13 @@
 name: Docker Build & Push
 
 on:
-    workflow_call:
+  workflow_call:
 
 jobs:
   CI-Docker-Build-and-Push:
 
-  runs-on: self-hosted
-    
+    runs-on: self-hosted
+
     steps:
       - name: Code Checkout
         uses: actions/checkout@v7

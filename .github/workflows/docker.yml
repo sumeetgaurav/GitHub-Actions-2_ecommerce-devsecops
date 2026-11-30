@@ -6,7 +6,7 @@ on:
     workflow_call:
 
 jobs:
-  CI-Docker-Build-and-Push:
+  CI-CD Docker-Build-and-Push-and Deploy to EC2:
     runs-on: self-hosted
     steps:
       - name: Code Checkout

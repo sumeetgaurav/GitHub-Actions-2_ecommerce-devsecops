@@ -10,7 +10,7 @@ on:
     branches: [ main ]
 
 jobs:
-  Code-Linter-and-test:
+  Code-Linter-and-Test:
     runs-on: ubuntu-latest
     strategy:
       matrix:

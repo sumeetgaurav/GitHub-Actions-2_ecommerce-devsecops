@@ -22,7 +22,7 @@ A minimal Flask "e-commerce" web app used to demonstrate a full CI/CD pipeline b
 All workflow files except `ci_cd.yml` are **reusable workflows** (`on: workflow_call`) — they do nothing by themselves and only run when called by another workflow.
 
 ### 1. `ci_cd.yml` — Orchestrator
-- **Trigger:** `push` (any push to the repository)
+- **Trigger:** `push` to the `main` branch only
 - **Role:** The only workflow with a real trigger. It calls the three reusable workflows below in order, wiring their dependencies together with `needs` so each stage only runs if the previous one succeeds.
 
 ```
@@ -64,7 +64,7 @@ This is the **CI** gate: if linting or tests fail on any Python version, the pip
 
 ## End-to-End Flow
 
-1. **Developer pushes code** to the repository (any branch/push event).
+1. **Developer pushes code** to the `main` branch.
 2. GitHub Actions triggers **`ci_cd.yml`**, the orchestrator.
 3. **Stage 1 – Lint & Test** (`lint_test.yml`) runs on GitHub-hosted `ubuntu-latest` runners across Python 3.12/3.13/3.14 in parallel:
    - Installs dependencies, runs `ruff check .`, runs `pytest`.
@@ -78,7 +78,7 @@ This is the **CI** gate: if linting or tests fail on any Python version, the pip
 6. **Result:** The latest tested and linted version of the app is live, served by `gunicorn` inside the Docker container on the EC2 host.
 
 ```
-push → ci_cd.yml (orchestrator)
+push to main → ci_cd.yml (orchestrator)
           │
           ├─► lint_test.yml   (ubuntu-latest, matrix: 3.12/3.13/3.14)
           │       ruff check . → pytest

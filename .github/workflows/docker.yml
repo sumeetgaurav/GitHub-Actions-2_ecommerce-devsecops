@@ -9,7 +9,7 @@ on:
     branches: [ main ]
 
 jobs:
-  Docker-Build-and-push:
+  Docker-Build-and-Push:
     runs-on: ubuntu-latest
     steps:
       - name: Code Checkout
@@ -24,12 +24,9 @@ jobs:
           username: ${{ vars.DOCKER_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v4
-
       - name: Build and push
         uses: docker/build-push-action@v7
         with:
           push: true
-          tags: "${{ vars.DOCKER_USERNAME }}/e-commerce-python:latest"
+          tags: "${{ vars.DOCKER_USERNAME }}/e-commerce-python:v1"
           load: true

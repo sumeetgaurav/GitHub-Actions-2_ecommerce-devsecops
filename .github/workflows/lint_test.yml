@@ -7,7 +7,7 @@ on:
     branches: [ main ]
 
 jobs:
-  Code Lint(CI):
+  CodeLint(CI):
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code

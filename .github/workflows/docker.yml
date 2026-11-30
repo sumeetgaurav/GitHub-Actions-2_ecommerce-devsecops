@@ -40,4 +40,4 @@ jobs:
      #       docker pull ${{ vars.DOCKER_USERNAME }}/e-commerce-python:v1
      #      docker run -d -p 8080:8080 --name ecommerce-container ${{ vars.DOCKER_USERNAME }}/e-commerce-python:v1 
 
-      
+    
